@@ -43,7 +43,7 @@ jobLabel: [playwright-java-junit, hyperexecute, matrix]
 
 testDiscovery:
   type: raw
-  mode: file
+  mode: dynamic
   command: find src/test/java -name "*Test.java" -print
 
 testRunnerCommand: mvn -Dbrowser=${BROWSER} -Dtest=TestMuAiPlaywrightAssignmentTest test
