@@ -9,17 +9,17 @@ on:
 
 jobs:
   hyperexecute:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       LT_USERNAME: ${{ secrets.LT_USERNAME }}
       LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
       TESTMU_MESSAGE: "Welcome to TestMu AI"
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Java 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
