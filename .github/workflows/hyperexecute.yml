@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       LT_USERNAME: ckrishna1
-      LT_ACCESS_KEY:LT_odjxQks5wFJwm3RTcMsu6wJX67guCmULIU6Z3EzTR5H5GYg
+      LT_ACCESS_KEY: LT_odjxQks5wFJwm3RTcMsu6wJX67guCmULIU6Z3EzTR5H5GYg
       TESTMU_MESSAGE: "Welcome to TestMu AI"
       BROWSER: chromium
       TARGET_OS: win
