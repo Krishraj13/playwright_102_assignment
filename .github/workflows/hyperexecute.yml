@@ -1,0 +1,33 @@
+name: HyperExecute Playwright JUnit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  hyperexecute:
+    runs-on: ubuntu-latest
+    env:
+      LT_USERNAME: ${{ secrets.LT_USERNAME }}
+      LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+      TESTMU_MESSAGE: "Welcome to TestMu AI"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Download HyperExecute CLI
+        run: |
+          curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute
+          chmod +x hyperexecute
+
+      - name: Run HyperExecute suite
+        run: ./hyperexecute --config yaml/hyperexecute.yaml --force-clean-artifacts --download-artifacts

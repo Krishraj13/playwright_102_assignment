@@ -1,0 +1,57 @@
+---
+version: 0.1
+globalTimeout: 150
+testSuiteTimeout: 150
+testSuiteStep: 150
+
+runson: win
+
+autosplit: true
+retryOnFailure: false
+maxRetries: 1
+concurrency: 1
+
+env:
+  CACHE_DIR: m2_cache_dir
+  TESTMU_MESSAGE: "Welcome to TestMu AI"
+  LT_USERNAME: ${{ secrets.LT_USERNAME }}
+  LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+  BROWSER: ${{ matrix.browser }}
+  TARGET_OS: ${{ matrix.os }}
+
+cacheKey: '{{ checksum "pom.xml" }}'
+cacheDirectories:
+  - ${CACHE_DIR}
+
+shell: bash
+
+pre:
+  - mvn -q -DskipTests dependency:go-offline
+  - mvn -q -DskipTests test-compile
+
+post:
+  - ls -la target
+
+mergeArtifacts: true
+uploadArtefacts:
+  - name: surefire-report
+    path:
+      - target/surefire-reports/**
+      - target/test-results/**
+
+matrix:
+  os: [windows-10, windows-11]
+  browser: [chromium]
+
+# Required assignment matrix:
+# - Windows 10 + Chromium
+# - Windows 11 + Chromium
+
+jobLabel: [playwright-java-junit, hyperexecute, matrix]
+
+testDiscovery:
+  type: raw
+  mode: file
+  command: find src/test/java -name "*Test.java" -print
+
+testRunnerCommand: mvn -Dbrowser=${BROWSER} -Dtest=TestMuAiPlaywrightAssignmentTest test
