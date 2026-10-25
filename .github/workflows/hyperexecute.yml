@@ -11,23 +11,46 @@ jobs:
   hyperexecute:
     runs-on: ubuntu-latest
     env:
-      LT_USERNAME: ${{ secrets.LT_USERNAME }}
-      LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+      LT_USERNAME: ckrishna1
+      LT_ACCESS_KEY:LT_odjxQks5wFJwm3RTcMsu6wJX67guCmULIU6Z3EzTR5H5GYg
       TESTMU_MESSAGE: "Welcome to TestMu AI"
+      BROWSER: chromium
+      TARGET_OS: win
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Java 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
+
+      - name: Make Maven wrapper executable
+        run: chmod +x mvnw || true
 
       - name: Download HyperExecute CLI
         run: |
           curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute
           chmod +x hyperexecute
 
+      - name: Validate project build locally
+        run: mvn -q -DskipTests test-compile
+
       - name: Run HyperExecute suite
-        run: ./hyperexecute --config yaml/hyperexecute.yaml --force-clean-artifacts --download-artifacts
+        run: |
+          ./hyperexecute \
+            --config yaml/hyperexecute.yaml \
+            --force-clean-artifacts \
+            --download-artifacts
+
+      - name: Upload job artifacts if any
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyperexecute-artifacts
+          path: |
+            target/**
+            **/surefire-reports/**
+            **/test-results/**
+          if-no-files-found: ignore
