@@ -4,7 +4,7 @@ globalTimeout: 150
 testSuiteTimeout: 150
 testSuiteStep: 150
 
-runson: win
+runson: ${matrix.os}
 parallelism: 1
 
 autosplit: true
@@ -13,10 +13,16 @@ maxRetries: 1
 concurrency: 1
 
 env:
+  LT_USERNAME: ckrishna1
+  LT_ACCESS_KEY: LT_odjxQks5wFJwm3RTcMsu6wJX67guCmULIU6Z3EzTR5H5GYg
   CACHE_DIR: m2_cache_dir
   TESTMU_MESSAGE: "Welcome to TestMu AI"
   BROWSER: ${{ matrix.browser }}
   TARGET_OS: ${{ matrix.os }}
+
+runtime:
+  - language: java
+    version: "25"
 
 cacheKey: '{{ checksum "pom.xml" }}'
 cacheDirectories:
@@ -39,7 +45,7 @@ uploadArtefacts:
       - target/test-results/
 
 matrix:
-  os: [windows-10, windows-11]
+  os: [win, win11]
   browser: [chromium]
 
 # Required assignment matrix:
@@ -50,7 +56,7 @@ jobLabel: [playwright-java-junit, hyperexecute, matrix]
 
 testDiscovery:
   type: raw
-  mode: dynamic
+  mode: remote
   command: find src/test/java -name "*Test.java" -print
 
 testRunnerCommand: mvn -Dbrowser=${BROWSER} -Dtest=TestMuAiPlaywrightAssignmentTest test
