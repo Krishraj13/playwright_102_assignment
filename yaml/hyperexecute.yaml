@@ -1,16 +1,16 @@
-version: "0.1"
+---
+version: 0.1
+globalTimeout: 150
+testSuiteTimeout: 150
+testSuiteStep: 150
 
-user: "ckrishna1"
-key: "LT_odjxQks5wFJwm3RTcMsu6wJX67guCmULIU6Z3EzTR5H5GYg"
+runson: win
+parallelism: 1
 
-testSuites: []
-
-pre:
-  - mvn -q -DskipTests dependency:go-offline
-  - mvn -q -DskipTests test-compile
-
-post:
-  - ls -la target
+autosplit: true
+retryOnFailure: false
+maxRetries: 1
+concurrency: 1
 
 env:
   CACHE_DIR: m2_cache_dir
@@ -18,15 +18,18 @@ env:
   BROWSER: ${{ matrix.browser }}
   TARGET_OS: ${{ matrix.os }}
 
-runson: win
-autosplit: true
-retryOnFailure: false
-maxRetries: 1
-concurrency: 1
-
 cacheKey: '{{ checksum "pom.xml" }}'
 cacheDirectories:
-  - $CACHE_DIR
+  - ${CACHE_DIR}
+
+shell: bash
+
+pre:
+  - mvn -q -DskipTests dependency:go-offline
+  - mvn -q -DskipTests test-compile
+
+post:
+  - ls -la target
 
 mergeArtifacts: true
 uploadArtefacts:
