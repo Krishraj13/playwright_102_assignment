@@ -8,8 +8,7 @@ This project contains Java + Playwright + JUnit 5 tests that cover the three Tes
 
 ## Prerequisites
 
-- Java 17+
-- Maven 3.6+
+- Java 25
 - Playwright browser binaries installed
 
 ## Local setup
