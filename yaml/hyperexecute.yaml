@@ -1,29 +1,9 @@
----
-version: 0.1
-globalTimeout: 150
-testSuiteTimeout: 150
-testSuiteStep: 150
+version: "0.1"
 
-runson: win
+user: "ckrishna1"
+key: "LT_odjxQks5wFJwm3RTcMsu6wJX67guCmULIU6Z3EzTR5H5GYg"
 
-autosplit: true
-retryOnFailure: false
-maxRetries: 1
-concurrency: 1
-
-env:
-  CACHE_DIR: m2_cache_dir
-  TESTMU_MESSAGE: "Welcome to TestMu AI"
-  LT_USERNAME: ${{ secrets.LT_USERNAME }}
-  LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
-  BROWSER: ${{ matrix.browser }}
-  TARGET_OS: ${{ matrix.os }}
-
-cacheKey: '{{ checksum "pom.xml" }}'
-cacheDirectories:
-  - ${CACHE_DIR}
-
-shell: bash
+testSuites: []
 
 pre:
   - mvn -q -DskipTests dependency:go-offline
@@ -31,6 +11,22 @@ pre:
 
 post:
   - ls -la target
+
+env:
+  CACHE_DIR: m2_cache_dir
+  TESTMU_MESSAGE: "Welcome to TestMu AI"
+  BROWSER: ${{ matrix.browser }}
+  TARGET_OS: ${{ matrix.os }}
+
+runson: win
+autosplit: true
+retryOnFailure: false
+maxRetries: 1
+concurrency: 1
+
+cacheKey: '{{ checksum "pom.xml" }}'
+cacheDirectories:
+  - $CACHE_DIR
 
 mergeArtifacts: true
 uploadArtefacts:
@@ -42,10 +38,6 @@ uploadArtefacts:
 matrix:
   os: [windows-10, windows-11]
   browser: [chromium]
-
-# Required assignment matrix:
-# - Windows 10 + Chromium
-# - Windows 11 + Chromium
 
 jobLabel: [playwright-java-junit, hyperexecute, matrix]
 
