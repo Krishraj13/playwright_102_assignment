@@ -19,6 +19,8 @@ env:
   TARGET_OS: ${{ matrix.os }}
 
 cacheKey: '{{ checksum "pom.xml" }}'
+cacheDirectories:
+  - ${CACHE_DIR}/
 
 shell: bash
 
@@ -39,6 +41,10 @@ uploadArtefacts:
 matrix:
   os: [windows-10, windows-11]
   browser: [chromium]
+
+# Required assignment matrix:
+# - Windows 10 + Chromium
+# - Windows 11 + Chromium
 
 jobLabel: [playwright-java-junit, hyperexecute, matrix]
 
