@@ -11,8 +11,8 @@ jobs:
   hyperexecute:
     runs-on: ubuntu-24.04
     env:
-      LT_USERNAME: ckrishna1
-      LT_ACCESS_KEY: LT_odjxQks5wFJwm3RTcMsu6wJX67guCmULIU6Z3EzTR5H5GYg
+      LT_USERNAME: ${{ secrets.LT_USERNAME }}
+      LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
       TESTMU_MESSAGE: "Welcome to TestMu AI"
     steps:
       - name: Checkout code
