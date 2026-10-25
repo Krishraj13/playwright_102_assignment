@@ -30,8 +30,4 @@ jobs:
           chmod +x hyperexecute
 
       - name: Run HyperExecute suite
-        env:
-          LT_USERNAME: ${{ secrets.LT_USERNAME }}
-          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
-        run: |
-          ./hyperexecute --config yaml/hyperexecute.yaml --force-clean-artifacts --download-artifacts
+        run: ./hyperexecute --config yaml/hyperexecute.yaml --force-clean-artifacts --download-artifacts
